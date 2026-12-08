@@ -8,5 +8,5 @@ tags: Seq
 ---
 
 # proximity_labeling
-![img1](https://raw.githubusercontent.com/xxy103/rna/gh-pages/_img/proximity_labeling.png)
+![img1](/img/proximity_labeling.png)
 

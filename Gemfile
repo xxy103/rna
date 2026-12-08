@@ -1,2 +1,4 @@
-source 'http://gems.ruby-china.org/'
-gem 'github-pages', '104', group: :jekyll_plugins
+source "https://rubygems.org"
+gem "jekyll", "~> 4.3"
+gem "jekyll-feed"
+gem "jekyll-sitemap"

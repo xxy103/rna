@@ -1,0 +1,26 @@
+---
+layout: default
+title: Tags
+---
+<h1>Tags</h1>
+
+{%- assign tags = site.tags | sort %}
+<ul class="tagcloud">
+  {%- for t in tags %}
+  <li><a href="#{{ t[0] | slugify }}">{{ t[0] }}<span>{{ t[1] | size }}</span></a></li>
+  {%- endfor %}
+</ul>
+
+{%- for t in tags %}
+<section class="tagsec" id="{{ t[0] | slugify }}">
+  <h2 class="year">{{ t[0] }}</h2>
+  <ul class="list">
+    {%- for p in t[1] %}
+    <li>
+      <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%Y-%m-%d" }}</time>
+      <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}

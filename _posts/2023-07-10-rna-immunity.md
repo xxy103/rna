@@ -8,4 +8,4 @@ tags: LR
 ---
 
 # RNA immunity elements
-![img1](https://raw.githubusercontent.com/xxy103/rna/gh-pages/_img/rna_immunity2.png)
+![img1](/img/rna_immunity2.png)

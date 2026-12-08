@@ -8,4 +8,4 @@ tags: RNA
 ---
 
 # Proximity ligation
-![img1](https://raw.githubusercontent.com/xxy103/rna/gh-pages/_img/proximity.png)
+![img1](/img/proximity.png)

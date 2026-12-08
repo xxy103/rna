@@ -8,5 +8,5 @@ tags: Seq
 ---
 
 # polya_tail_seq
-![img1](https://raw.githubusercontent.com/xxy103/rna/gh-pages/_img/polya_tail.png)
+![img1](/img/polya_tail.png)
 

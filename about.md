@@ -1,19 +1,12 @@
 ---
 layout: page
-titles:
-  en: About
-  zh: 关于
-  zh-Hans: 关于
-  zh-Hant: 關於
-key: page-about
+title: About
 ---
-<img src="https://raw.githubusercontent.com/xxy103/rna/gh-pages/_img/xuan.jpg" width="120">
+<img class="portrait" src="/img/xuan.jpg" width="120" alt="Xuan Ye">
 
-{% highlight javascript %}
 My name is Xuan, I am a Postdoc scholar at Case Western Reserve University biochemistry department,
 Center for RNA Science and Therapeutics.
 This blog collects my reading notes on RNA drugs and therapeutics.
-{% endhighlight %}
 
 ## Useful Links
 - [Graveley Lab](https://graveleylab.cam.uchc.edu/Graveley/)

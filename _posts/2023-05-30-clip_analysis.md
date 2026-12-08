@@ -8,4 +8,4 @@ tags: CLIP
 ---
 
 # CLIP analysis
-![img1](https://raw.githubusercontent.com/xxy103/rna/gh-pages/_img/clip_analysis.png)
+![img1](/img/clip_analysis.png)

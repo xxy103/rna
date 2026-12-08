@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ page.description | default: site.description | strip_newlines | truncate: 160 }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/rnacenter-mark-small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{%- feed_meta %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img class="mark on-light" src="{{ '/rnacenter-mark.svg' | relative_url }}" alt="" width="34" height="34">
+      <img class="mark on-dark"  src="{{ '/rnacenter-mark-paper.svg' | relative_url }}" alt="" width="34" height="34">
+      <span class="wordmark">rnacenter</span>
+    </a>
+    <nav class="nav">
+      <a href="{{ '/archive.html' | relative_url }}">Posts</a>
+      <a href="{{ '/tags.html' | relative_url }}">Tags</a>
+      <a href="{{ '/18S-Drosophila.html' | relative_url }}">Maps</a>
+      <a href="{{ '/about.html' | relative_url }}">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+{{ content }}
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>{{ site.author.name }} · <a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="https://github.com/xxy103/rna">source</a></p>
+  </div>
+</footer>
+</body>
+</html>

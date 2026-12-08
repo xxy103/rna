@@ -8,5 +8,5 @@ tags: Seq
 ---
 
 # nucleotide_analog
-![img1](https://raw.githubusercontent.com/xxy103/rna/gh-pages/_img/nucleotide_analog.png)
+![img1](/img/nucleotide_analog.png)
 

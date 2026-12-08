@@ -8,4 +8,4 @@ tags: LR
 ---
 
 # Long reads
-![img1](https://raw.githubusercontent.com/xxy103/rna/gh-pages/_img/lr-tools.png)
+![img1](/img/lr-tools.png)

@@ -8,4 +8,4 @@ tags: RBP
 ---
 
 # RBP domains
-![img1](https://raw.githubusercontent.com/xxy103/rna/gh-pages/_img/rbp_domain1.png)
+![img1](/img/rbp_domain1.png)

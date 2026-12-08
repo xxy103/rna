@@ -8,5 +8,5 @@ tags: Seq
 ---
 
 # rbp_subcellular
-![img1](https://raw.githubusercontent.com/xxy103/rna/gh-pages/_img/rbp_subcellular.png)
+![img1](/img/rbp_subcellular.png)
 

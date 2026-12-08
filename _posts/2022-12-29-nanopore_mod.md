@@ -8,5 +8,5 @@ tags: Seq
 ---
 
 # nanopore_mod
-![img1](https://raw.githubusercontent.com/xxy103/rna/gh-pages/_img/nanopore_mod.png)
+![img1](/img/nanopore_mod.png)
 

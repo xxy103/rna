@@ -8,5 +8,5 @@ tags: Seq
 ---
 
 # rna_mod_seq
-![img1](https://raw.githubusercontent.com/xxy103/rna/gh-pages/_img/rna_mod_seq.png)
+![img1](/img/rna_mod_seq.png)
 

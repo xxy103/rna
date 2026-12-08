@@ -11,7 +11,7 @@ tags: Tech
 
 
 
-#TFs
+# TFs
 
 [Simultaneous profiling of multiple chromatin proteins in the same cells](https://doi.org/10.1016/j.molcel.2021.09.019)
 
@@ -21,7 +21,7 @@ tags: Tech
 
 [NTT-Seq kit](https://www.multimodalintegration.org/techsharing)
 
-#RBPs
+# RBPs
 
 CLIP-IT: A massively multiplexed method for mapping RNA-protein interactions in vivo (unpublished)
 

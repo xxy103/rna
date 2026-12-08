@@ -8,5 +8,5 @@ tags: Seq
 ---
 
 # nanopore_length
-![img1](https://raw.githubusercontent.com/xxy103/rna/gh-pages/_img/nanopore_length.png)
+![img1](/img/nanopore_length.png)
 

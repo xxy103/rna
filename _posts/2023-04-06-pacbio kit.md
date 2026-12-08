@@ -8,4 +8,4 @@ tags: Seq
 ---
 
 # Pacbio kit
-![img1](https://raw.githubusercontent.com/xxy103/rna/gh-pages/_img/pacbio binding and seq.png)
+![img1](/img/pacbio-binding-and-seq.png)

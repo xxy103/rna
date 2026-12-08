@@ -1,111 +1,29 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely need to edit after that.
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# 'jekyll serve'. If you change this file, please restart the server process.
-#
-# ,--------.      ,--.   ,--. ,--.
-# '--.  .--',---.  \  `.'  /,-'  '-.
-#    |  |  | .-. :  .'    \ '-.  .-'
-#    |  |  \   --. /  .'.  \  |  |
-#    `--'   `----''--'   '--' `--'
+# ---- site ----
+title:       Xuan's blog
+description: Notes on RNA modification, sequencing methods and analysis.
+url:         https://www.rnacenter.com
+baseurl:     ""
+lang:        en
 
-## Base settings ##
-# url:  #the base hostname & protocol for your site e.g. https://www.someone.com
-baseurl: /
-title: Xuan's blog
-description: > #this means to ignore newlines until "nav_lists:"
-  Xuan's Blog
-
-nav_lists:
-  - titles:
-      en: About
-      zh: 关于
-      zh-Hans: 关于
-      zh-Hant: 關於
-    url: /about.html
-
-# paths:
-#   home: /
-#   all:  /all.html
-#   rss:  /feed.xml
-
-## GitHub repository (if the site is hosted by GitHub) ##
-# repository:  #e.g. someone/someone.github.io
-# repository_tree:  #e.g. master
-
-## Language & timezone ##
-lang: en #the language of your site, eg: en(English), zh(简体中文), zh-Hans(简体中文), zh-Hant(繁體中文)
-timezone: US/ET
-
-## Author & social ##
 author:
-  name: Xuan
-  email:  xxy103@case.edu
-  # facebook:  #your Facebook username
-  twitter:  xuan_ye
-  # github:  #your GitHub username
-  # googleplus:  #your Google+ username
-  # weibo:  #your Weibo username
-  # douban:  #your Douban username
-  # linkedin:  #your Linkedin username
+  name:  Xuan Ye
+  email: ""
 
-## Comment system (Disqus) ##
-disqus:
-  # shortname:  #the Disqus shortname for the site
-
-## Google Analytics ##
-# ga_tracking_id:  #Google analytics id for the site
-
-## Reading quantity (LeanCloud) ##
-leancloud:
-  # app_id:  #LeanCloud App id
-  # app_key:  #LeanCloud App key
-  # app_class:  #LeanCloud App class
-
-# mathjax: true
-
-## Paginate ##
-paginate: 5
-paginate_path: /blog/page:num
-
-## Post excerpts ##
-excerpt_separator: <!--more-->
-excerpt_type: text # text | html
-
-## Build ##
-markdown: kramdown
+# ---- build ----
+permalink:   date          # /YYYY/MM/DD/title.html  -- do not change, all 73 post URLs depend on it
+markdown:    kramdown
 highlighter: rouge
-permalink: date
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
 
 exclude:
-  - CHANGELOG.md
-  - CHECKLIST.md
   - Gemfile
   - Gemfile.lock
-  - LICENSE
-  - README-*.md
   - README.md
-  - gulpfile.js
-  - jekyll-text-theme.gemspec
-  - package-lock.json
-  - package.json
-  - /docs
-  - /node_modules
-  - /screenshots
-  - /test
-  - /vendor
-
-## Plugins ##
-gems:
-  - jekyll-sitemap
-  - jekyll-feed
-  - jekyll-paginate
-  - jemoji
-
-## Server ##
-server_url: "0.0.0.0"
-
-## Development ##
-isdebug: false
+  - SETUP.md
+  - vendor
