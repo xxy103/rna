@@ -27,20 +27,24 @@ h1{font-size:1.3rem;margin:0 0 .3rem;letter-spacing:-.01em}
 
 /* ---------- summary table ---------- */
 table{border-collapse:collapse;width:100%;margin:0 0 26px;font-size:.9rem}
-th,td{border-bottom:1px solid var(--rule);padding:.5rem .6rem;text-align:left;vertical-align:top}
-th{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
-tr.sn{cursor:pointer}
-tr.sn:hover{background:var(--card)}
-tr.sn.on{background:var(--card);box-shadow:inset 3px 0 0 var(--navy)}
-td.name{font-weight:700;white-space:nowrap}
-td.num{font:400 .85rem var(--mono);color:var(--muted);white-space:nowrap}
-.chips{display:flex;flex-wrap:wrap;gap:.3rem}
-.chip{font:600 .75rem var(--mono);border:1px solid var(--psi);color:var(--psi);
- background:transparent;border-radius:999px;padding:.08rem .5rem;cursor:pointer;line-height:1.5}
-.chip.has{background:var(--psi);color:#fff}
-.chip.none{border-color:var(--rule);color:var(--muted);border-style:dashed}
-.chip.on{outline:2px solid var(--accent);outline-offset:1px}
-.chip sup{font-size:.62rem;margin-left:.15em;opacity:.85}
+th,td{border-bottom:1px solid var(--rule);padding:.4rem .6rem;text-align:left;vertical-align:top}
+th{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+ font-weight:700;white-space:nowrap}
+tr.psirow{cursor:pointer}
+tr.psirow:hover{background:var(--card)}
+tr.psirow.on{background:var(--card)}
+tr.psirow.on td.pos{box-shadow:inset 3px 0 0 var(--accent)}
+tr.grpstart>td{border-top:2px solid var(--rule)}
+td.name{font-weight:700;white-space:nowrap;border-right:1px solid var(--rule);width:1%}
+td.name .len{display:block;font:400 .76rem var(--mono);color:var(--muted);margin-top:.1rem}
+td.pos{font:700 .85rem var(--mono);color:var(--psi);white-space:nowrap;width:1%}
+td.num{font:400 .85rem var(--mono);color:var(--muted);text-align:right;width:1%}
+td.guides{width:98%}
+.glist{display:flex;flex-wrap:wrap;gap:.28rem}
+.g{font:600 .75rem var(--mono);background:var(--psi);color:#fff;border-radius:999px;
+ padding:.08rem .5rem;line-height:1.5;cursor:pointer}
+.g:hover{background:var(--accent)}
+.nog{color:var(--muted);font-size:.84rem}
 
 /* ---------- panes ---------- */
 .panes{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px}
@@ -96,7 +100,7 @@ sup.cite + sup.cite::before{content:",";color:var(--psi);font-weight:700}
 
 <div class="wrap">
 <table id="summary"><thead><tr>
-<th>snRNA</th><th>Length</th><th>&Psi; sites</th><th>With guides</th><th>&Psi; positions</th>
+<th>snRNA</th><th>&Psi; position</th><th>n</th><th>snoRNA guides</th>
 </tr></thead><tbody></tbody></table>
 
 <div class="panes">
@@ -10437,33 +10441,36 @@ let curSn = null, curPos = null;
 /* ---------- summary table ---------- */
 const tb = $("#summary tbody");
 DATA.forEach(d => {
-  const withG = d.sites.filter(s => s.guides.length).length;
-  const tr = document.createElement("tr");
-  tr.className = "sn"; tr.dataset.sn = d.name;
-  const chips = d.sites.map(s => {
-    const n = s.guides.length;
-    const cls = n ? "chip has" : "chip none";
-    return `<span class="${cls}" data-sn="${d.name}" data-pos="${s.pos}"
-            title="${n} guide${n===1?"":"s"}">&Psi;${s.pos}${n>1?`<sup>${n}</sup>`:""}</span>`;
-  }).join("");
-  tr.innerHTML = `<td class="name">${d.name}</td>
-    <td class="num">${d.len ?? "&mdash;"} nt</td>
-    <td class="num">${d.sites.length}</td>
-    <td class="num">${withG}</td>
-    <td><div class="chips">${chips}</div></td>`;
-  tb.appendChild(tr);
+  d.sites.forEach((s, i) => {
+    const tr = document.createElement("tr");
+    tr.className = "psirow" + (i === 0 ? " grpstart" : "");
+    tr.dataset.sn = d.name; tr.dataset.pos = s.pos;
+    const head = i === 0
+      ? `<td class="name" rowspan="${d.sites.length}" title="Show the ${d.name} structure">`
+        + `${d.name}<span class="len">${d.len ?? "?"} nt</span></td>`
+      : "";
+    const guides = s.guides.length
+      ? `<div class="glist">`
+        + s.guides.map(g => `<span class="g" data-id="${g.id}">${g.name}</span>`).join("")
+        + `</div>`
+      : `<span class="nog">none predicted</span>`;
+    tr.innerHTML = head
+      + `<td class="pos">&Psi;${s.pos}</td>`
+      + `<td class="num">${s.guides.length}</td>`
+      + `<td class="guides">${guides}</td>`;
+    tb.appendChild(tr);
+  });
 });
 
 const totalG = DATA.reduce((a,d)=>a+d.sites.reduce((b,s)=>b+s.guides.length,0),0);
 const totalP = DATA.reduce((a,d)=>a+d.sites.length,0);
 $("#foot").textContent =
   `${DATA.length} snRNAs, ${totalP} Ψ sites, ${totalG} predicted snoRNA guides. `
-  + `A dashed chip means no guide was predicted for that position.`;
+  + `Click a row for its hairpins, or an snRNA name for the structure alone.`;
 
 /* ---------- selection ---------- */
 function selectSn(name, keepPos){
   curSn = name;
-  document.querySelectorAll("tr.sn").forEach(r => r.classList.toggle("on", r.dataset.sn===name));
   const d = DATA.find(x => x.name === name);
   const host = $("#structure");
   $("#st-label").innerHTML = d.structure ? name : `${name} &mdash; no structure file`;
@@ -10486,10 +10493,8 @@ function selectSn(name, keepPos){
 }
 
 function selectPos(name, pos){
-  curPos = pos;
+  curPos = pos; curSn = name;
   markPsi();
-  document.querySelectorAll(".chip").forEach(c =>
-    c.classList.toggle("on", c.dataset.sn===name && +c.dataset.pos===pos));
   const host = $("#hairpins");
   if (pos === null){
     $("#hp-label").innerHTML = "&mdash;";
@@ -10516,18 +10521,29 @@ function selectPos(name, pos){
 function markPsi(){
   document.querySelectorAll("#structure g.psi").forEach(g =>
     g.classList.toggle("on", +g.dataset.pos === curPos));
+  let sel = null;
+  document.querySelectorAll("tr.psirow").forEach(r => {
+    const hit = r.dataset.sn === curSn && +r.dataset.pos === curPos;
+    r.classList.toggle("on", hit);
+    if (hit) sel = r;
+  });
+  if (sel) sel.scrollIntoView({block:"nearest"});   // no-op when already visible
 }
 
 /* ---------- events ---------- */
 tb.addEventListener("click", e => {
-  const chip = e.target.closest(".chip");
+  const row = e.target.closest("tr.psirow");
+  if (!row) return;
+  const sn = row.dataset.sn, pos = +row.dataset.pos;
+  const chip = e.target.closest(".g");
+  if (!chip && e.target.closest("td.name")){ selectSn(sn); return; }  // name cell
+  if (sn !== curSn) selectSn(sn, true);
+  selectPos(sn, pos);
   if (chip){
-    if (chip.dataset.sn !== curSn) selectSn(chip.dataset.sn, true);
-    selectPos(chip.dataset.sn, +chip.dataset.pos);
-    e.stopPropagation(); return;
+    const box = [...document.querySelectorAll("#hairpins .hp")]
+      .find(b => b.querySelector("h3").textContent === chip.textContent);
+    if (box) box.scrollIntoView({block:"nearest", behavior:"smooth"});
   }
-  const row = e.target.closest("tr.sn");
-  if (row) selectSn(row.dataset.sn);
 });
 
 /* ---------- tooltip ---------- */
