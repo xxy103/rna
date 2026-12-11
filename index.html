@@ -1,52 +1,48 @@
 ---
 layout: default
 ---
-
 <section class="intro">
-    <h1>Xuan's blog</h1>
-    <p>
-        Notes on RNA modification, sequencing methods and the analysis in between &mdash; mostly 2&prime;-O-methylation,
-        pseudouridine and the snoRNAs that put them there.
-    </p>
+  <h1>Xuan's blog</h1>
+  <p>Notes on RNA modification, sequencing methods and the analysis in between &mdash;
+     mostly 2&prime;-O-methylation, pseudouridine and the snoRNAs that put them there.</p>
 </section>
 
 <section class="cards">
-    <h2 class="eyebrow">Interactive resources</h2>
-    <div class="cardgrid">
-        <a class="card" href="{{ '/maps/18S-Drosophila.html' | relative_url }}">
-            <h3>Drosophila 18S rRNA</h3>
-            <p>Nm and &Psi; sites on the secondary structure, each linked to its snoRNA guide.</p>
-        </a>
-        <a class="card" href="{{ '/maps/28S-Drosophila.html' | relative_url }}">
-            <h3>Drosophila 28S rRNA</h3>
-            <p>The same map for the large subunit, zoomable and searchable by position.</p>
-        </a>
-        <a class="card" href="{{ '/maps/human-snRNA-psi.html' | relative_url }}">
-            <h3>Human snRNA &Psi;</h3>
-            <p>All 27 pseudouridines in U1, U2, U4, U5 and U6, each linked to its predicted snoRNA guide.</p>
-        </a>
-        <a class="card" href="{{ '/maps/human_18S_psi.html' | relative_url }}">
-            <h3>Human 18S rRNA &Psi;</h3>
-            <p>43 pseudouridines on the small subunit, zoomable, each linked to its predicted snoRNA guide.</p>
-        </a>
-        <a class="card" href="{{ '/maps/human_28S_psi.html' | relative_url }}">
-            <h3>Human 28S rRNA &Psi;</h3>
-            <p>61 pseudouridines on the large subunit, mapped by quantitative base-resolution sequencing.</p>
-        </a>
-    </div>
+  <h2 class="eyebrow">Interactive resources</h2>
+  <div class="cardgrid">
+    <a class="card" href="{{ '/maps/18S-Drosophila.html' | relative_url }}">
+      <h3>Drosophila 18S rRNA</h3>
+      <p>Nm and &Psi; sites on the secondary structure, each linked to its snoRNA guide.</p>
+    </a>
+    <a class="card" href="{{ '/maps/28S-Drosophila.html' | relative_url }}">
+      <h3>Drosophila 28S rRNA</h3>
+      <p>The same map for the large subunit, zoomable and searchable by position.</p>
+    </a>
+    <a class="card" href="{{ '/maps/human-snRNA-psi.html' | relative_url }}">
+      <h3>Human snRNA &Psi;</h3>
+      <p>All 27 pseudouridines in U1, U2, U4, U5 and U6, each linked to its predicted snoRNA guide.</p>
+    </a>
+    <a class="card" href="{{ '/maps/human_18S_psi.html' | relative_url }}">
+      <h3>Human 18S rRNA &Psi;</h3>
+      <p>43 pseudouridines on the small subunit, zoomable, each linked to its predicted snoRNA guide.</p>
+    </a>
+    <a class="card" href="{{ '/maps/human_28S_psi.html' | relative_url }}">
+      <h3>Human 28S rRNA &Psi;</h3>
+      <p>61 pseudouridines on the large subunit, mapped by quantitative base-resolution sequencing.</p>
+    </a>
+  </div>
 </section>
 
 <section class="recent">
-    <h2 class="eyebrow">Recent posts</h2>
-    <ul class="list">
-        {%- for p in site.posts limit: 8 %}
-        <li>
-            <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%Y-%m-%d" }}</time>
-            <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
-            {%- if p.tags and p.tags != empty %}<span class="tags">{% for t in p.tags %}<i>{{ t }}</i>{% endfor %}</span
-            >{% endif %}
-        </li>
-        {%- endfor %}
-    </ul>
-    <p class="more"><a href="{{ '/archive.html' | relative_url }}">All {{ site.posts | size }} posts &rarr;</a></p>
+  <h2 class="eyebrow">Recent posts</h2>
+  <ul class="list">
+    {%- for p in site.posts limit: 8 %}
+    <li>
+      <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%Y-%m-%d" }}</time>
+      <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+      {%- if p.tags and p.tags != empty %}<span class="tags">{% for t in p.tags %}<i>{{ t }}</i>{% endfor %}</span>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="more"><a href="{{ '/archive.html' | relative_url }}">All {{ site.posts | size }} posts &rarr;</a></p>
 </section>
