@@ -63,6 +63,10 @@ header.site{border-bottom:1px solid var(--rule)}
   font-size:.75rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
   color:var(--muted); margin:2.75rem 0 .9rem
 }
+h3.eyebrow{font-size:.72rem}
+.eyebrow.sub{margin:1.6rem 0 .7rem; color:var(--fg); opacity:.75}
+.cards .eyebrow.sub:first-of-type{margin-top:1.1rem}
+.cardgrid.pair{grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))}
 .cardgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:1rem}
 .card{
   display:block; padding:1.1rem 1.2rem; background:var(--card);
